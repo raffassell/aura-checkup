@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Check-Up™ — Diagnostica Economica & Colli di Bottiglia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .print-full { width: 100% !important; max-width: 100% !important; }
+    }
+    input[type="number"]::-webkit-inner-spin-button { opacity: 1; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-700 text-white font-bold px-3 py-1.5 rounded-lg tracking-wider text-sm">
+          AURA CONSULTING
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 leading-tight">Aura Check-Up™</h1>
+          <p class="text-xs text-slate-500">Conto Economico Analitico & Diagnosi Colli di Bottiglia</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <input id="studioName" type="text" placeholder="Nome Studio / Clinica..." 
+          class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-sky-600" />
+        <select id="specialty" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:outline-none focus:border-sky-600">
+          <option value="Odontoiatria">Odontoiatria</option>
+          <option value="Fisioterapia & Riabilitazione">Fisioterapia & Riabilitazione</option>
+          <option value="Medicina Estetica">Medicina Estetica</option>
+          <option value="Poliambulatorio Medico">Poliambulatorio Medico</option>
+        </select>
+        <button onclick="window.print()" class="no-print bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium px-4 py-1.5 rounded-lg transition">
+          Esporta Report PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- COLONNA SINISTRA: INPUT ANALITICI -->
+    <section class="lg:col-span-5 space-y-5 no-print">
+
+      <!-- 1. ACQUISIZIONE & FUNNEL -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-sky-700 mb-4 border-b border-slate-100 pb-2">
+          1. Acquisizione & Funnel Pazienti (Mese)
+        </h2>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between items-center">
+            <label for="adSpend" class="text-slate-700 font-medium">Spesa Ads / Marketing attuale (€/mese)</label>
+            <input id="adSpend" type="number" value="1000" min="0" step="100" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="leads" class="text-slate-700 font-medium">Nuove richieste / Lead al mese (n°)</label>
+            <input id="leads" type="number" value="50" min="1" step="5" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="ticket" class="text-slate-700 font-medium">Incasso medio per paziente / percorso (€)</label>
+            <input id="ticket" type="number" value="1400" min="50" step="50" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="callSpeed" class="text-slate-700 font-medium">Velocità richiamata segreteria</label>
+            <select id="callSpeed" class="w-44 text-right border border-slate-300 rounded-md px-2 py-1 bg-white text-xs font-medium">
+              <option value="1.0">Entro 15 min (Ottimale)</option>
+              <option value="0.9">Entro 2 ore (-10% resa)</option>
+              <option value="0.75" selected>Entro 24 ore (-25% resa)</option>
+              <option value="0.55">Oltre 24 ore (-45% resa)</option>
+            </select>
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="bookingRate" class="text-slate-700 font-medium">% Contatti che fissano 1ª visita</label>
+            <input id="bookingRate" type="number" value="45" min="5" max="100" step="5" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="showupRate" class="text-slate-700 font-medium">% Fissati che si presentano (Show-up)</label>
+            <input id="showupRate" type="number" value="70" min="10" max="100" step="5" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="closingRate" class="text-slate-700 font-medium">% Prime visite che accettano cura</label>
+            <input id="closingRate" type="number" value="35" min="5" max="100" step="5" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. COSTI DIRETTI E COLLABORATORI -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-sky-700 mb-4 border-b border-slate-100 pb-2">
+          2. Costi Variabili & Collaboratori a %
+        </h2>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between items-center">
+            <label for="materialsPct" class="text-slate-700 font-medium">Materiali / Laboratorio / Dispositivi (%)</label>
+            <input id="materialsPct" type="number" value="15" min="0" max="80" step="1" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="collabPct" class="text-slate-700 font-medium">Compenso collaboratori a % sull'incasso</label>
+            <input id="collabPct" type="number" value="20" min="0" max="80" step="5" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. COSTI FISSI DI STRUTTURA & TASSE -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-sky-700 mb-4 border-b border-slate-100 pb-2">
+          3. Costi Fissi Mensili & Carico Fiscale
+        </h2>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between items-center">
+            <label for="fixedCollab" class="text-slate-700 font-medium">Collaboratori / Medici fissi (€/mese)</label>
+            <input id="fixedCollab" type="number" value="2000" min="0" step="250" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="secretaryCost" class="text-slate-700 font-medium">Segreteria & Amministrazione (€/mese)</label>
+            <input id="secretaryCost" type="number" value="1400" min="0" step="100" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="rentUtils" class="text-slate-700 font-medium">Affitto, utenze, pulizie, smaltimento (€/mese)</label>
+            <input id="rentUtils" type="number" value="1500" min="0" step="100" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="leasingSoft" class="text-slate-700 font-medium">Leasing macchinari, software, commercialista (€)</label>
+            <input id="leasingSoft" type="number" value="800" min="0" step="100" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+            <label for="taxRate" class="text-slate-700 font-medium">Tasse & Contributi stimati sull'utile (%)</label>
+            <input id="taxRate" type="number" value="35" min="0" max="65" step="5" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold" />
+          </div>
+          <div class="flex justify-between items-center">
+            <label for="auraFee" class="text-slate-700 font-medium">Investimento Aura Consulting (€/mese)</label>
+            <input id="auraFee" type="number" value="1500" min="0" step="100" class="w-28 text-right border border-slate-300 rounded-md px-2.5 py-1 font-semibold text-sky-700" />
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- COLONNA DESTRA: CONTO ECONOMICO & DIAGNOSI -->
+    <section class="lg:col-span-7 print-full space-y-5">
+
+      <!-- 4 KPI SINTETICI -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">Utile Netto Oggi</div>
+          <div id="kpiNetNow" class="text-xl font-bold mt-1 text-slate-900">€ 0</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">In tasca al mese</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 shadow-sm">
+          <div class="text-xs text-emerald-700 font-medium">Utile con Aura</div>
+          <div id="kpiNetAura" class="text-xl font-bold mt-1 text-emerald-700">€ 0</div>
+          <div id="kpiDeltaNet" class="text-[11px] text-emerald-600 font-semibold mt-0.5">+€ 0/mese</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">Break-Even Studio</div>
+          <div id="kpiBreakEven" class="text-xl font-bold mt-1 text-slate-900">0 paz.</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Per coprire i costi fissi</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">Costo Paziente (CPA)</div>
+          <div id="kpiCpaNow" class="text-xl font-bold mt-1 text-slate-900">€ 0</div>
+          <div id="kpiNoShowLoss" class="text-[11px] text-rose-600 font-medium mt-0.5">No-show: -€ 0/mese</div>
+        </div>
+      </div>
+
+      <!-- TABELLA CONTO ECONOMICO ANALITICO -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-900 text-white flex justify-between items-center">
+          <h3 class="text-sm font-bold tracking-wide">CONTO ECONOMICO MENSILE RICLASSIFICATO</h3>
+          <span class="text-xs text-slate-300">Valori mensili stimati (€)</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-4">Voce Economica / Operativa</th>
+                <th class="py-2.5 px-4 text-right">Oggi (Attuale)</th>
+                <th class="py-2.5 px-4 text-right text-sky-800">Con Aura Consulting</th>
+                <th class="py-2.5 px-4 text-right">Differenza</th>
+              </tr>
+            </thead>
+            <tbody id="pnlBody" class="divide-y divide-slate-100">
+              <!-- Popolato via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DIAGNOSI COLLO DI BOTTIGLIA -->
+      <div id="diagnosisBox" class="bg-white p-5 rounded-xl border-l-4 border-rose-500 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Diagnosi Collo di Bottiglia Principale</span>
+          <span id="bottleneckTag" class="text-xs bg-rose-100 text-rose-700 font-semibold px-2.5 py-0.5 rounded-full">Analisi</span>
+        </div>
+        <h4 id="diagnosisTitle" class="text-base font-bold text-slate-900 mb-1"></h4>
+        <p id="diagnosisText" class="text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const fmtEur = (n) => {
+      const sign = n < 0 ? "-" : "";
+      return sign + "€ " + Math.abs(Math.round(n)).toLocaleString("it-IT");
+    };
+
+    const inputs = [
+      "adSpend", "leads", "ticket", "callSpeed", "bookingRate", "showupRate", "closingRate",
+      "materialsPct", "collabPct", "fixedCollab", "secretaryCost", "rentUtils", "leasingSoft", "taxRate", "auraFee"
+    ];
+
+    function calculate() {
+      const val = (id) => parseFloat(document.getElementById(id).value) || 0;
+
+      const adSpend = val("adSpend");
+      const leads = val("leads");
+      const ticket = val("ticket");
+      const callSpeedMult = val("callSpeed");
+      const bookingRate = val("bookingRate") / 100;
+      const showupRate = val("showupRate") / 100;
+      const closingRate = val("closingRate") / 100;
+
+      const materialsPct = val("materialsPct") / 100;
+      const collabPct = val("collabPct") / 100;
+      const fixedCollab = val("fixedCollab");
+      const secretaryCost = val("secretaryCost");
+      const rentUtils = val("rentUtils");
+      const leasingSoft = val("leasingSoft");
+      const taxRate = val("taxRate") / 100;
+      const auraFee = val("auraFee");
+
+      // --- SCENARIO OGGI ---
+      const bookedNow = leads * bookingRate * callSpeedMult;
+      const showedNow = bookedNow * showupRate;
+      const patientsNow = showedNow * closingRate;
+      const revNow = patientsNow * ticket;
+
+      const matCostNow = revNow * materialsPct;
+      const collabVarNow = revNow * collabPct;
+      const contribNow = revNow - matCostNow - collabVarNow;
+
+      const totalFixedNow = fixedCollab + secretaryCost + rentUtils + leasingSoft + adSpend;
+      const ebitdaNow = contribNow - totalFixedNow;
+      const taxesNow = ebitdaNow > 0 ? ebitdaNow * taxRate : 0;
+      const netNow = ebitdaNow - taxesNow;
+
+      // --- SCENARIO AURA CONSULTING ---
+      // Aura ottimizza: velocità richiamata (1.0), +15% fissaggio, +15% show-up (promemoria), +15% chiusura (offerta strutturata) + flusso lead
+      const leadsAura = adSpend > 0 ? leads * 1.15 : leads + 15;
+      const bookingAura = Math.min(0.65, bookingRate * 1.15);
+      const showupAura = Math.min(0.88, showupRate * 1.18);
+      const closingAura = Math.min(0.55, closingRate * 1.15);
+
+      const bookedAura = leadsAura * bookingAura;
+      const showedAura = bookedAura * showupAura;
+      const patientsAura = showedAura * closingAura;
+      const revAura = patientsAura * ticket;
+
+      const matCostAura = revAura * materialsPct;
+      const collabVarAura = revAura * collabPct;
+      const contribAura = revAura - matCostAura - collabVarAura;
+
+      const totalFixedAura = fixedCollab + secretaryCost + rentUtils + leasingSoft + adSpend + auraFee;
+      const ebitdaAura = contribAura - totalFixedAura;
+      const taxesAura = ebitdaAura > 0 ? ebitdaAura * taxRate : 0;
+      const netAura = ebitdaAura - taxesAura;
+
+      // --- INDICATORI CHIAVE ---
+      const unitContrib = ticket * (1 - materialsPct - collabPct);
+      const breakEvenPatients = unitContrib > 0 ? (totalFixedNow / unitContrib) : 0;
+      const cpaNow = patientsNow > 0 ? (adSpend / patientsNow) : 0;
+      const missedShowups = bookedNow - showedNow;
+      const noShowLostRevenue = missedShowups * closingRate * unitContrib;
+
+      document.getElementById("kpiNetNow").textContent = fmtEur(netNow);
+      document.getElementById("kpiNetNow").className = `text-xl font-bold mt-1 ${netNow >= 0 ? "text-slate-900" : "text-rose-600"}`;
+      document.getElementById("kpiNetAura").textContent = fmtEur(netAura);
+      const deltaNet = netAura - netNow;
+      document.getElementById("kpiDeltaNet").textContent = `${deltaNet >= 0 ? "+" : ""}${fmtEur(deltaNet)}/mese`;
+      document.getElementById("kpiBreakEven").textContent = `${breakEvenPatients.toFixed(1)} paz.`;
+      document.getElementById("kpiCpaNow").textContent = adSpend > 0 ? fmtEur(cpaNow) : "N/D";
+      document.getElementById("kpiNoShowLoss").textContent = `No-show: -${fmtEur(noShowLostRevenue)}/mese`;
+
+      // --- POPOLA TABELLA CONTO ECONOMICO ---
+      const rows = [
+        { label: "Richieste / Contatti Mensili", now: Math.round(leads) + " lead", aura: Math.round(leadsAura) + " lead", diff: "+" + Math.round(leadsAura - leads), bold: false },
+        { label: "Prime Visite Effettive in Studio", now: showedNow.toFixed(1), aura: showedAura.toFixed(1), diff: "+" + (showedAura - showedNow).toFixed(1), bold: false },
+        { label: "Pazienti Paganti Chiusi / Mese", now: patientsNow.toFixed(1) + " paz.", aura: patientsAura.toFixed(1) + " paz.", diff: "+" + (patientsAura - patientsNow).toFixed(1), bold: true },
+        { label: "FATTURATO LORDO MENSILE", now: fmtEur(revNow), aura: fmtEur(revAura), diff: "+" + fmtEur(revAura - revNow), bold: true, bg: "bg-slate-50" },
+        { label: "(-) Materiali & Laboratorio", now: fmtEur(-matCostNow), aura: fmtEur(-matCostAura), diff: fmtEur(-(matCostAura - matCostNow)), bold: false },
+        { label: "(-) Compensi Collaboratori a %", now: fmtEur(-collabVarNow), aura: fmtEur(-collabVarAura), diff: fmtEur(-(collabVarAura - collabVarNow)), bold: false },
+        { label: "= Margine di Contribuzione Studio", now: fmtEur(contribNow), aura: fmtEur(contribAura), diff: "+" + fmtEur(contribAura - contribNow), bold: true },
+        { label: "(-) Collaboratori Fissi & Segreteria", now: fmtEur(-(fixedCollab + secretaryCost)), aura: fmtEur(-(fixedCollab + secretaryCost)), diff: "€ 0", bold: false },
+        { label: "(-) Affitto, Utenze, Leasing & Software", now: fmtEur(-(rentUtils + leasingSoft)), aura: fmtEur(-(rentUtils + leasingSoft)), diff: "€ 0", bold: false },
+        { label: "(-) Spesa Ads & Marketing", now: fmtEur(-adSpend), aura: fmtEur(-adSpend), diff: "€ 0", bold: false },
+        { label: "(-) Fee Consulenza Aura Consulting", now: "€ 0", aura: fmtEur(-auraFee), diff: fmtEur(-auraFee), bold: false },
+        { label: "= UTILE OPERATIVO (Prima delle tasse)", now: fmtEur(ebitdaNow), aura: fmtEur(ebitdaAura), diff: (ebitdaAura - ebitdaNow >= 0 ? "+" : "") + fmtEur(ebitdaAura - ebitdaNow), bold: true, bg: "bg-slate-50" },
+        { label: "(-) Tasse & Contributi Stimati", now: fmtEur(-taxesNow), aura: fmtEur(-taxesAura), diff: fmtEur(-(taxesAura - taxesNow)), bold: false },
+        { label: "UTILE NETTO REALE IN TASCA", now: fmtEur(netNow), aura: fmtEur(netAura), diff: (deltaNet >= 0 ? "+" : "") + fmtEur(deltaNet), bold: true, highlight: true }
+      ];
+
+      const tbody = document.getElementById("pnlBody");
+      tbody.innerHTML = rows.map(r => `
+        <tr class="${r.highlight ? "bg-emerald-50/70 border-t-2 border-emerald-500" : (r.bg || "")}">
+          <td class="py-2.5 px-4 ${r.bold ? "font-bold text-slate-900" : "text-slate-600"}">${r.label}</td>
+          <td class="py-2.5 px-4 text-right ${r.bold ? "font-bold" : ""}">${r.now}</td>
+          <td class="py-2.5 px-4 text-right ${r.bold ? "font-bold text-sky-900" : "text-slate-700"}">${r.aura}</td>
+          <td class="py-2.5 px-4 text-right font-semibold ${r.highlight ? "text-emerald-700" : "text-slate-500"}">${r.diff}</td>
+        </tr>
+      `).join("");
+
+      // --- DIAGNOSI DINAMICA ---
+      const titleEl = document.getElementById("diagnosisTitle");
+      const textEl = document.getElementById("diagnosisText");
+      const tagEl = document.getElementById("bottleneckTag");
+
+      if (callSpeedMult < 0.9 || bookingRate < 0.45) {
+        tagEl.textContent = "Collo di Bottiglia: Segreteria";
+        titleEl.textContent = "Dispersione critica tra richiesta e fissaggio visita";
+        textEl.textContent = `Lo studio sta bruciando circa ${Math.round(leads - bookedNow)} contatti al mese prima ancora che entrino in studio a causa dei tempi di richiamata o dello script di fissaggio. Implementando la richiamata entro 15 minuti e il protocollo di segreteria Aura, lo studio recupera margine immediato senza aumentare la spesa pubblicitaria.`;
+      } else if (showupRate < 0.78) {
+        tagEl.textContent = "Collo di Bottiglia: No-Show";
+        titleEl.textContent = `Perdita stimata di ${fmtEur(noShowLostRevenue)}/mese per pazienti assenti`;
+        textEl.textContent = `Ogni mese ${missedShowups.toFixed(1)} pazienti fissati non si presentano in studio, lasciando poltrone/lettini vuoti mentre affitto e collaboratori vengono comunque pagati. Il sistema automatico di conferma e promemoria multi-step riduce i no-show sotto il 15%.`;
+      } else if (closingRate < 0.40) {
+        tagEl.textContent = "Collo di Bottiglia: Accettazione Piani";
+        titleEl.textContent = "Bassa conversione in prima visita su percorsi ad alto margine";
+        textEl.textContent = `I pazienti arrivano in studio (${showedNow.toFixed(1)}/mese), ma solo il ${(closingRate*100).toFixed(0)}% accetta il percorso completo. Ristrutturando la presentazione dei piani di cura e filtrando a monte con video educativi mirati, l'utile netto in tasca cresce in modo esponenziale perché i costi fissi sono già coperti.`;
+      } else {
+        tagEl.textContent = "Collo di Bottiglia: Volume Acquisizione";
+        titleEl.textContent = "Struttura interna sana: pronto per scalare l'acquisizione";
+        textEl.textContent = `Lo studio converte bene chi entra in contatto (${(closingRate*100).toFixed(0)}% di chiusura), ma il flusso di nuove richieste (${leads}/mese) limita l'utile netto in tasca. Scalando le campagne Meta e Google ad alto margine, ogni paziente extra genera quasi puro utile netto.`;
+      }
+    }
+
+    inputs.forEach(id => document.getElementById(id).addEventListener("input", calculate));
+    calculate();
+  </script>
+</body>
+</html>
